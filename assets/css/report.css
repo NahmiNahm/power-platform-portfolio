@@ -1,0 +1,19 @@
+/* report.css: the frame around the Power BI report rebuild. The visuals themselves are placed by report.js
+   from the positions, sizes and colors in the Power BI project files. */
+.rep-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #EEF3F9; border-bottom: 1px solid #DDDDDD; }
+.rep-tabs button { min-height: 38px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #C9D3DE; background: #FFFFFF; color: #2D3031; }
+.rep-tabs button:hover { border-color: #0B4A8A; }
+.rep-tabs button[aria-current="page"] { border-color: #0B4A8A; background: #0B4A8A; color: #FFFFFF; }
+.rep-scroll { overflow-x: auto; overflow-y: hidden; background: #FAFAFA; }
+.rep-stage { position: relative; transform-origin: 0 0; background: #FAFAFA; color: #242424; }
+.rep-stage button, .rep-stage select { font-family: inherit; }
+table.pbi { border-collapse: collapse; width: 100%; }
+table.pbi th, table.pbi td { text-align: left; padding: 5px 10px; font-size: 14px; border-bottom: 1px solid #F0F0F0; white-space: nowrap; }
+table.pbi th { background: #FFFFFF; color: #242424; font-weight: 600; position: sticky; top: 0; border-bottom: 1px solid #242424; cursor: pointer; user-select: none; }
+table.pbi th:hover { background: #F5F5F5; }
+table.pbi tbody tr.pick { cursor: pointer; }
+table.pbi tbody tr.pick:hover td { background: #F3F9FD; }
+table.pbi tbody tr.sel td, table.pbi tbody tr.sel:hover td { background: #D4EDFC; }
+table.pbi .lk { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 22px; padding: 0; border: none; background: none; cursor: pointer; color: #0078D4; }
+table.pbi .lk:hover { color: #004E8C; }
+table.pbi .lk svg { width: 16px; height: 16px; }

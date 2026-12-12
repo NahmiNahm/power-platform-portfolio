@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Naomi Huff</title>
+<meta name="description" content="Resume of Naomi T. Huff: Power Platform developer and enforcement case manager.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B4A8A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23fff'%3ENH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-theme="hub">
+<a class="skip" href="#main">Skip to the page content</a>
+<header class="site-head">
+<div class="in">
+<a class="brand" href="index.html">Naomi Huff <span>· Power Platform portfolio</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Home</a>
+<a href="enforcement-hub.html">Enforcement Hub</a>
+<a href="hub-report.html">Hub report</a>
+<a href="hub-app.html">Hub app</a>
+<a href="lead-and-copper.html">Lead and Copper generator</a>
+<a href="shared-inbox.html">Shared inbox filing</a>
+<a href="resume.html" aria-current="page">Resume</a>
+</nav>
+</div>
+</header>
+<main class="wrap narrow" id="main">
+<section class="stack" style="gap: 10px">
+<div class="kicker">Resume</div>
+<h1>Naomi T. Huff</h1>
+<p class="body" style="font-size: 16px">Chicago, IL · <a href="mailto:naomithuff@gmail.com">naomithuff@gmail.com</a> · <a href="https://www.linkedin.com/in/naomithuff" rel="noopener">linkedin.com/in/naomithuff</a></p>
+<p class="body" style="max-width: 820px; color: var(--soft)">The case studies on this site cover three of my projects in depth. This page is my full record, including the work those pages do not reach: other Power Platform systems, IT support, security and governance, AI integration, and data analysis.</p>
+<a class="btn" href="assets/docs/Naomi-Huff-Resume.pdf" download>Download PDF</a>
+</section>
+<section class="stack" style="gap: 16px">
+<h2>Experience</h2>
+<div class="job">
+<div class="title">Interdisciplinary Scientist</div>
+<div class="meta">Series: 0401 · Grade: GS-12 · U.S. EPA, Region 5, WECAB · Chicago, IL · 05/2021 to Present · 40 hrs./week</div>
+<div class="b">Serve as a technical advisor and Power Platform specialist supporting IT management, technology governance, strategic solution planning, requirements analysis, and modernization of branch business processes through enterprise Microsoft Power Platform, Dataverse, SharePoint, API, data visualization, automation, cybersecurity, and AI solutions.</div>
+<div class="b">Designed, built, and deployed the PWS Enforcement Hub, a Dataverse model-driven app and 13-page Power BI report that brings SDWIS violations and enforcement actions, ICIS formal cases and inspections, state sanitary surveys, and Enforcement Targeting Tool (ETT) scores for about 800 Region 5 public water systems into one place; refreshes automatically from official sources, builds the quarterly priority-system workbooks, 21 state and Tribal copies, and letters in one click, and was deployed to Production and demonstrated to Region 5 management in December 2026.</div>
+<div class="b sub">Built an automated case-file reader that records every 40 CFR citation in Region 5 notices of violation and orders with the quoted sentence and page number, then compares each cited violation against SDWIS (839 compared to date) and produces per-state data entry lists naming the exact SDWIS action code and date needed on each violation.</div>
+<div class="b sub">Designed a 136-row citation map with a reviewer workflow (dropdown code choices with descriptions, word-for-word eCFR regulation text) so each citation-to-SDWIS-code decision is made once by an expert instead of by every case manager on every document.</div>
+<div class="b sub">Replaced manual data entry and a 401,000-row facility lookup table with API-driven, on-demand record population from EPA's Envirofacts/DMAP REST API using the HTTP connector, JSON parsing, and OData filtering, refreshing each system in nightly batches.</div>
+<div class="b sub">Designed a normalized relational data model enforcing data integrity with Lookup columns, many-to-many junction tables, and alternate keys applying uniqueness constraints across Facilities, Violations, Enforcement Actions, and Users entities.</div>
+<div class="b sub">Engineered Power Automate flows for bulk Excel-driven facility imports, automated case manager N:N assignment via Relate Rows, and dynamic violation-to-enforcement linking based on SDWIS enforcement ID matching; loaded 1,000+ violations and enforcement actions into the national system.</div>
+<div class="b">Designed and deployed Power BI dashboards giving staff, managers, and senior leadership real-time visibility into 10 KPIs including enforcement action counts, penalty amounts, inspection volumes, case timelines, and overdue actions across 4 programs, enabling data-driven decisions; replaced a manual quarterly reporting process that consumed 100 staff hours per cycle, recovering 400 hours annually.</div>
+<div class="b">Designed, built, and deployed a branch-wide enforcement action tracking and reporting system on Power Apps, Power Automate, SharePoint, and Power BI that replaced two spreadsheet-based trackers; drove adoption by 80+ staff who entered 700+ enforcement actions across 4 WECAB sections, with automated email confirmations delivering program-specific next steps and due dates. Translated business and mission requirements into scalable technical requirements and an integrated IT solution aligned with organizational objectives.</div>
+<div class="b">Engineered Power Automate cloud-based automation solutions that streamlined enforcement business processes and reduced manual effort at scale:</div>
+<div class="b sub">Designed a two-flow solution that generates Lead and Copper Rule enforcement packages: a daily flow pulls cases marked ready from the master tracking workbook into a generator workbook, and an on-demand flow fills Word templates (Unilateral Administrative Order, cover letter, memo, administrative record index) from each case's data, saves them to the case library named by system, and stamps each document as generated so nothing is produced twice; generated 1,200+ enforcement documents across 300+ cases, eliminating up to 9,500 hours of manual drafting.</div>
+<div class="b sub">Built a 6-flow solution that monitors the branch shared mailbox, extracts the drinking water system ID from each email, archives the message (.eml) and its attachments, logs it to a SharePoint tracking list, and routes it into the correct case file folder across PWS, UIC, Wetlands, and NPDES; companion flows keep the case-folder index current as new cases open and re-route an email once staff add a missing ID; processed 800+ emails since August 2025.</div>
+<div class="b">Built a UIC Enforcement Hub model-driven app on its own Dataverse tables, with daily upsert flows from ECHO ICIS-FE&amp;C, Michigan EGLE well data, and branch flow boards, mapping each facility and its wells and structuring cited violations for EPA Form 7520 reporting.</div>
+<div class="b">Served as Region 5 Power Platform Pipeline Deployer and technical lead, governing end-to-end Application Lifecycle Management including managed solution packaging, connection references, environment variable configuration, and controlled promotion from Development through Test to Production with enforced separation of duties, change control, and Section 508 accessibility compliance. Provided IT governance and policy implementation support by applying agency standards, security requirements, lifecycle controls, and standardized deployment practices across enterprise application environments.</div>
+<div class="b">Manage Power Platform solutions as code: export, unpack, and deploy with the Power Platform CLI (pac) and PowerShell, keep every solution under GitHub version control with a rollback point before each change, and generate deployment settings at run time so connection IDs and credentials are never stored in source.</div>
+<div class="b">Delivered Power Platform solutions through Agile sprint-style development cycles and hands-on project management, facilitating structured stakeholder engagement sessions, iterative refinement, and staged environment releases; drove adoption through 5 live training sessions and 5 recorded walkthroughs, resolving 23 user-submitted issues within branch SLA and reducing new-staff time-to-productivity by 3 weeks. Planned and coordinated IT initiatives from requirements definition through implementation, monitored solution effectiveness against functional requirements, and integrated stakeholder feedback into project priorities and release decisions.</div>
+<div class="b">Integrated GovChat, an EPA-authorized large language model, into Microsoft Power Automate via secured API key authentication, deploying a production AI-enabled intake and decision support workflow; developed a Responsible AI Operations Playbook defining governance structures, risk management practices, human-in-the-loop controls, and escalation criteria. Evaluated and applied emerging technology while establishing governance guidance to align AI use with organizational risk, security, operational, and compliance objectives.</div>
+<div class="b">Applied cybersecurity-by-design principles to mitigate data and system risk across AI and cloud workflows including API key management, environment variable controls, security role assignments, and least-privilege access; configured role-based access controls, audit logging, and validation rules across 3 Power Apps enforcement applications supporting OMB A-123 compliance and FOIA-ready records retrieval for 20+ case files. Interpreted and implemented IT security, access-control, records, and compliance requirements as part of application planning, design, deployment, and ongoing governance.</div>
+<div class="b">Safeguarded confidential business information (CBI) during public water system compliance inspections: received and documented facility CBI claims, marked and secured claimed records, kept CBI out of inspection reports and shared files, and trained colleagues on proper CBI handling under 40 CFR Part 2.</div>
+</div>
+<div class="job">
+<div class="title">Information Technology Specialist (Detail)</div>
+<div class="meta">Series: 2210 · Grade: GS-12 · U.S. EPA, Region 5, PAS · Chicago, IL · 05/2023 to 12/2023 · 40 hrs./week</div>
+<div class="b">Performed GS-12 IT Specialist duties supporting IT management, policy implementation, operational planning, systems compliance, technical analysis, and customer-focused IT service delivery in a production federal environment.</div>
+<div class="b">Provided customer-facing technical support, assessing user needs, communicating technical issues and solutions in clear non-technical language, and ensuring timely incident resolution aligned with agency service level standards. Advised users on IT solutions and translated operational needs into actionable technical support requirements.</div>
+<div class="b">Developed and maintained standard operating procedures for IT support activities, documentation standards, and system usage, supporting consistency, auditability, and knowledge transfer across the organization. Supported implementation and interpretation of IT policies, standards, procedures, and internal controls governing technology operations.</div>
+<div class="b">Performed full IT Specialist duties in a production federal environment, providing direct technical support to agency staff; implemented and configured system hardware and software solutions in compliance with agency information security standards and operational continuity protocols. Assessed technology needs and supported implementation planning to ensure solutions aligned with agency architecture, security, continuity, and operational requirements.</div>
+<div class="b">Diagnosed and resolved hardware, software, network, and application issues using established troubleshooting and incident response methodologies; maintained detailed tracking and resolution records supporting continuous operational improvement.</div>
+<div class="b">Applied information security and information assurance practices in daily operations, including safeguarding sensitive information and adhering to access control, data handling, and system integrity requirements.</div>
+</div>
+<div class="job">
+<div class="title">ORISE Research Participant</div>
+<div class="meta">Series: 0343 · Grade: GS-09 · U.S. EPA, HQ Office of Water · Washington, DC · 12/2019 to 05/2021 · 40 hrs./week</div>
+<div class="b">Governed program documentation and data repositories using OneDrive, SharePoint, and Microsoft Teams, supporting information lifecycle management, version control, and secure access across the Sustainable Communities and Infrastructure Branch. Supported knowledge management and standardized information-management practices for headquarters program operations.</div>
+<div class="b">Conducted statistical, data analytics, and geospatial analyses using R, ArcGIS, EJSCREEN, and EnviroAtlas; served as primary analyst on EPA's 2021 Report to Congress, reconciling 976,000+ system records from 4 state agencies and computing national prevalence statistics.</div>
+<div class="b">Compiled and validated state water-program submissions across 4 EPA regions, supporting 3 HQ rollup reports and informing 2 national policy products.</div>
+</div>
+<div class="job">
+<div class="title">AmeriCorps VISTA Intern</div>
+<div class="meta">Dutchtown South Community Center · St. Louis, MO · 06/2019 to 10/2019 · 40 hrs./week</div>
+<div class="b">Built ArcGIS shapefiles, geocoded business and residential addresses, and designed optimized collection routes for a recycling program serving 32 businesses; compiled and integrated multi-source datasets from disparate formats into GIS-compatible structures.</div>
+</div>
+<div class="job">
+<div class="title">Office Manager</div>
+<div class="meta">Family Life Consultants · Collinsville, IL · 06/2017 to 05/2019 · 40 hrs./week</div>
+<div class="b">Managed billing, payroll, and financial systems using QuickBooks, HRIS, and Medical Billing Systems; applied medical billing security and encrypted data management practices to ensure HIPAA compliance and safeguard sensitive information.</div>
+<div class="b">Developed, documented, and implemented standardized office procedures and workflows for client information collection, billing accuracy, and records maintenance; designed tracking systems for therapist workloads and client activity.</div>
+</div>
+</section>
+<section class="grid g300">
+<div class="box">
+<h2>Education</h2>
+<p><strong>Southern Illinois University Edwardsville</strong><br>Master of Science in Environmental Science: Technology and Assessment, 2019</p>
+<p><strong>Northern Illinois University</strong><br>Bachelor of Science in Environmental Studies: Energy and Technology, 2017</p>
+</div>
+<div class="box">
+<h2>Training and skills</h2>
+<p><strong>Certification:</strong> PL-400 | Microsoft Power Platform Developer</p>
+<p><strong>Development:</strong> Power Apps (Canvas UI design and Model-Driven), Power Automate (Cloud Flows), Power BI, SharePoint, Dataverse, Power Fx, REST APIs, XML, Power Platform CLI (pac), PowerShell, GitHub</p>
+<p><strong>IT operations:</strong> ALM, managed solution deployment, environment configuration, Section 508 compliance; Security: RBAC, API key management, audit logging, least-privilege access, OMB A-123; Federal systems: ICIS, SDWIS, ECHO, FRS, FE&amp;C</p>
+<p><strong>IT Management / Policy &amp; Planning:</strong> IT governance, strategic solution planning, requirements analysis, performance metrics, technology assessment, lifecycle management, change control, standards implementation, cybersecurity governance, knowledge management, and Agile IT project coordination with Microsoft Planner.</p>
+</div>
+</section>
+<a class="btn ghost" href="index.html">Back to all case studies</a>
+</main>
+<footer class="site-foot">
+<div class="in">All demo data is fictional. Naomi Huff · Chicago, IL · <a href="mailto:naomithuff@gmail.com">naomithuff@gmail.com</a> · LinkedIn: <a href="https://www.linkedin.com/in/naomithuff" rel="noopener">www.linkedin.com/in/naomithuff</a></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enforcement Hub report, working rebuild · Naomi Huff</title>
+<meta name="description" content="All 13 pages of the Enforcement Hub Power BI report, rebuilt with invented data and working filters.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B4A8A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23fff'%3ENH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/report.css">
+</head>
+<body data-theme="hub">
+<a class="skip" href="#main">Skip to the page content</a>
+<header class="site-head wide">
+<div class="in">
+<a class="brand" href="index.html">Naomi Huff <span>· Power Platform portfolio</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Home</a>
+<a href="enforcement-hub.html">Enforcement Hub</a>
+<a href="hub-report.html" aria-current="page">Hub report</a>
+<a href="hub-app.html">Hub app</a>
+<a href="lead-and-copper.html">Lead and Copper generator</a>
+<a href="shared-inbox.html">Shared inbox filing</a>
+<a href="resume.html">Resume</a>
+</nav>
+</div>
+</header>
+<main class="wrap wide" id="main">
+<div class="lead-block" style="max-width: 900px; gap: 8px">
+<div class="kicker">Working rebuild · Power BI report · 13 pages</div>
+<h1 class="small">The Enforcement Hub report, page by page</h1>
+<p class="body">I designed and built every page of this report in Power BI: the layout, the shared filter pane, the DAX measures behind each card, and the plain-language text that tells staff what they are looking at. Every water system, person, date and count here is invented. Each page is rebuilt to the exact size, position and color of every visual in the Power BI report file, and every filter works. Click a row in a table to select a system, the way you would in Power BI.</p>
+</div>
+<div class="tips">
+<div><b>Filter everything</b>Pick a state in the filter pane on the left. The pick follows you to every page.</div>
+<div><b>Drill into one system</b>On Inspection Targeting, click a system’s row, then the Inspection Background button.</div>
+<div><b>Find the gaps</b>On Violation Comparison, set SDWIS Comparison to Missing. Those are violations EPA cited that the national database does not hold.</div>
+</div>
+<div class="frame-bar"><button type="button" class="btn ghost" id="fs" aria-pressed="false">Open full screen</button></div>
+<div class="frame" id="report"><noscript><p>This working rebuild needs JavaScript turned on in your browser.</p></noscript></div>
+<p class="note" style="max-width: 900px">In this copy, links to outside systems are switched off because the water systems are invented. An Open In Hub link opens the same system in the <a href="hub-app.html">app rebuild</a>.</p>
+<a class="btn ghost" href="enforcement-hub.html">Back to the case study</a>
+</main>
+<footer class="site-foot wide">
+<div class="in">All demo data is fictional. Naomi Huff · Chicago, IL · <a href="mailto:naomithuff@gmail.com">naomithuff@gmail.com</a> · LinkedIn: <a href="https://www.linkedin.com/in/naomithuff" rel="noopener">www.linkedin.com/in/naomithuff</a></div>
+</footer>
+<script defer src="assets/js/vendor/htm-preact.umd.js"></script>
+<script defer src="assets/js/app-refdata.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/report-layout.js"></script>
+<script defer src="assets/js/report.js"></script>
+<script defer src="assets/js/site.js"></script>
+</body>
+</html>

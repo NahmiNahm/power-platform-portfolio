@@ -1,0 +1,456 @@
+{
+ "steps": [
+  {
+   "n": "1. Discover",
+   "t": "Know the work from the inside",
+   "d": "I carry a caseload myself, so I learn the process by doing it next to my colleagues. I notice where the time goes, then check what I see against how the rest of the team works."
+  },
+  {
+   "n": "2. Define",
+   "t": "Turn conversations into requirements",
+   "d": "I write each need down as a plain requirement with a named owner. When a decision belongs to someone else, I bring it to them with options instead of guessing."
+  },
+  {
+   "n": "3. Plan",
+   "t": "Backlog, priorities, stages",
+   "d": "I stage the work so something useful reaches people early, and I keep a running project document of every decision and the reason behind it."
+  },
+  {
+   "n": "4. Build with feedback",
+   "t": "Short cycles, real users",
+   "d": "I demo early versions, listen to the subject experts and reviewers, and change the design when they show me a better way."
+  },
+  {
+   "n": "5. Govern and release",
+   "t": "Dev to Test to Production",
+   "d": "I package each release as a Dataverse solution, keep it in GitHub with a rollback point, and promote it from Development to Test to Production with the pac CLI and deployment pipelines."
+  },
+  {
+   "n": "6. Train and measure",
+   "t": "Adoption is the finish line",
+   "d": "I run live sessions and write one-page guides and an SOP. Then I measure what changed and bring management clear, specific asks."
+  }
+ ],
+ "groups": [
+  {
+   "who": "Case managers",
+   "need": "A system’s whole history before a call or inspection, and a faster quarterly package.",
+   "got": "One page per system in the model-driven app, and a background report in Power BI before every inspection. The quarterly package now takes one click instead of about a week."
+  },
+  {
+   "who": "Data team",
+   "need": "To know exactly which federal actions and violations were missing from the national database.",
+   "got": "A Power BI page that lists, state by state, the action code and date to enter for each violation. I estimate it replaces about 280 hours of reading and matching (839 cited violations at about 20 minutes each)."
+  },
+  {
+   "who": "Section supervisors and branch managers",
+   "need": "Current counts without asking staff to pull them.",
+   "got": "Answers on demand. The Power BI report refreshes twice a day and shows the same counts on one screen, with a planning list sorted by score and years since inspection. The one to two day wait is gone."
+  },
+  {
+   "who": "Senior leadership",
+   "need": "Evidence of results and of data quality across states.",
+   "got": "A clear view in Power BI of where systems with a federal case stand today, and of database gaps by state. After my demo, management called it a game changer for the branch, approved a staff pilot, and plans to share it with the other regions."
+  }
+ ],
+ "timeline": [
+  {
+   "phase": "Discovery",
+   "what": "I carry an enforcement caseload alongside this work, so I knew the manual process first-hand: I built the quarterly package, pulled the histories and waited on the same data my colleagues did. I mapped every source file and manual step from doing the job, then checked it against how the other case managers and the data team work."
+  },
+  {
+   "phase": "Requirements",
+   "what": "I wrote a data model decision record: what each Dataverse table holds, where each field comes from, and which questions the report has to answer for each audience."
+  },
+  {
+   "phase": "Build in stages",
+   "what": "I shipped in stages: the Dataverse tables and facility data first, then the Power BI report, then the Power Automate flow that reads enforcement documents, then the comparison. Each stage was useful on its own."
+  },
+  {
+   "phase": "Expert review",
+   "what": "Subject experts reviewed my map from regulation citations to database codes in working meetings. Their feedback led me to redesign the review screen so a code is decided once, not on every document."
+  },
+  {
+   "phase": "Release",
+   "what": "I packaged the work as a managed Dataverse solution, kept it under version control in GitHub, and promoted it from Development to Test to Production through the deployment pipeline, coordinating access with the platform administrators."
+  },
+  {
+   "phase": "Management demo",
+   "what": "I presented a live demo to management: about 35 minutes of story and demonstration, followed by two specific asks for decisions and support. Management called it a game changer for the branch."
+  },
+  {
+   "phase": "Rollout plan",
+   "what": "I met with the senior subject expert the same day to plan adoption. We agreed to lead with what staff can do, not how it was built, and to turn the full SOP into five one-page guides, one per task: getting set up, preparing for an inspection, following up after an action, entering data, and answering a status question."
+  },
+  {
+   "phase": "Pilot",
+   "what": "We are now in pilot with two staff chosen by the supervisor, one senior and one newer to the data side, so the feedback covers both. They have the guides and two weeks to explore on their own. Then we will gather their feedback and bring a record of real use and time saved to senior management. The next step is sharing it with the other regions."
+  },
+  {
+   "phase": "Open decisions",
+   "what": "I brought management one question the tool could not answer alone: who records a return to compliance, the agency or the state. That part of the build is on hold until the lanes of responsibility are set with the states."
+  }
+ ],
+ "lcrr": {
+  "tools": "Power Automate · Excel Online · Word Online · SharePoint",
+  "title": "Lead and Copper order package generator",
+  "lead": "I built two Power Automate cloud flows that turn one row in an Excel tracker into a finished enforcement package in Word: the Unilateral Administrative Order, the cover letter, the memo and the administrative record index.",
+  "role": "My role: I designed and built both flows and the Word templates behind them, and I supported the case managers who used them. I later packaged the flows as a Dataverse solution and put them under version control in GitHub.",
+  "stats": [
+   {
+    "v": "1,200+",
+    "l": "enforcement documents generated"
+   },
+   {
+    "v": "300+",
+    "l": "cases covered"
+   },
+   {
+    "v": "9,500 hours",
+    "l": "of manual drafting removed, at most. This is my estimate, about 8 hours per document."
+   }
+  ],
+  "before": [
+   "Each case needed four documents, and each one was drafted by hand in Word.",
+   "The same facts, such as the system name, PWSID, dates and violation details, were retyped from the tracker into every document.",
+   "Hundreds of cases arrived under the same rule at once, so small typing differences between documents were hard to catch."
+  ],
+  "after": [
+   "Case managers fill in the tracker once. A daily Power Automate flow carries each case marked ready into the generator workbook.",
+   "One button run fills the Word templates for every document marked Yes and saves them to the case library in SharePoint, named by PWSID and system.",
+   "Each document is stamped Generated with the date, so nothing is produced twice and anyone can see where a case stands."
+  ],
+  "groups": [
+   {
+    "who": "Case managers",
+    "got": "They enter the case facts once and receive four consistent Word drafts, ready to review and send for signature."
+   },
+   {
+    "who": "Managers and reviewers",
+    "got": "Every package follows the same approved template, so review time goes to the substance of the case and not to formatting."
+   },
+   {
+    "who": "Branch leadership",
+    "got": "A large wave of cases under one rule moved through with the staff already on hand, and the tracker shows which documents exist for each case."
+   }
+  ],
+  "steps": [
+   {
+    "tool": "Excel Online (Business)",
+    "what": "A scheduled flow runs daily. It uses List rows present in a table to read the master tracking workbook, keeps the cases marked \"Ready for automation\", and uses Add a row into a table for any PWSID the generator workbook does not have yet. It carries 41 columns per case."
+   },
+   {
+    "tool": "Generator workbook",
+    "what": "For each case, the case manager marks Yes or No for the order, the letter, the memo and the index."
+   },
+   {
+    "tool": "Word Online (Business)",
+    "what": "A button flow uses Populate a Microsoft Word template. Each template has content controls that I mapped to the workbook columns, so the case facts land in the right place every time."
+   },
+   {
+    "tool": "SharePoint",
+    "what": "The flow saves each .docx to the case documents library, named by PWSID and system name so it files itself."
+   },
+   {
+    "tool": "Excel Online (Business)",
+    "what": "The flow then updates the row to Generated with the date. Its filter skips anything already generated, so a second run is always safe."
+   }
+  ],
+  "demoIntro": "This is a small working model of the generator with invented cases. Press the button to do what the Power Automate button flow does.",
+  "demoTitle": "LCRR package generator, demo copy with fictional cases",
+  "work": [
+   {
+    "b": "I started from the documents, not the tool.",
+    "t": "I worked from the branch’s existing order, letter, memo and index, and turned each into a Word template with content controls, so the output looked exactly like what reviewers already expected."
+   },
+   {
+    "b": "I kept people in control.",
+    "t": "The flow only drafts. A case manager decides which documents to generate, reviews every draft, and sends it forward for signature."
+   },
+   {
+    "b": "I made it safe to rerun.",
+    "t": "The Generated stamp and the filter behind it mean a second run never duplicates or overwrites a document."
+   },
+   {
+    "b": "I brought it up to my current standard.",
+    "t": "These flows were built before I worked in solutions. I have since packaged them as a Dataverse solution and exported them to GitHub with the pac CLI, so they can be deployed and rolled back like the rest of my work."
+   }
+  ]
+ },
+ "mail": {
+  "tools": "Power Automate · Office 365 Outlook · SharePoint",
+  "title": "Shared inbox to case file",
+  "lead": "I built a set of six Power Automate cloud flows that watch the branch’s shared Outlook mailbox, read each email for a system ID, and file the message and its attachments in the right case folder in SharePoint across four programs.",
+  "role": "My role: I designed and built all six flows, the SharePoint tracking list and the routing rules, and I supported staff across the drinking water, underground injection, wetlands and wastewater programs as they started using it.",
+  "stats": [
+   {
+    "v": "800+",
+    "l": "emails filed since August 2025"
+   },
+   {
+    "v": "4",
+    "l": "programs served by one process: PWS, UIC, Wetlands and NPDES"
+   },
+   {
+    "v": "6",
+    "l": "Power Automate flows working together"
+   }
+  ],
+  "before": [
+   "Case email sat in personal inboxes until someone saved it to the case file by hand.",
+   "Each person filed in their own way, so a case file could be missing messages or attachments.",
+   "Finding out whether an email had been filed meant asking the person who received it."
+  ],
+  "after": [
+   "Staff forward the email to the shared mailbox. That one step is all they do.",
+   "Power Automate saves the message as an .eml file with its attachments in their original format, logs it in a SharePoint list, and copies it into the system’s case folder.",
+   "An email with no system ID waits in the list. When someone adds the ID, a second flow files it on its own."
+  ],
+  "groups": [
+   {
+    "who": "Case managers",
+    "got": "Filing is now one forward. The original email and every attachment end up in the case folder without any sorting."
+   },
+   {
+    "who": "Managers",
+    "got": "One SharePoint list shows every email received, where it was filed, and which ones still need an ID."
+   },
+   {
+    "who": "The whole branch",
+    "got": "Four programs share one filing process, so a case file looks the same whoever handled the email."
+   }
+  ],
+  "steps": [
+   {
+    "tool": "Office 365 Outlook",
+    "what": "The main flow starts on When a new email arrives in a shared mailbox (V2)."
+   },
+   {
+    "tool": "SharePoint",
+    "what": "It exports the email as .eml, saves the attachments as received to an email archive library, and adds a row to a tracking list."
+   },
+   {
+    "tool": "Content Conversion",
+    "what": "It converts the HTML body to plain text, then searches the subject and body for a system ID using the state prefixes the programs use."
+   },
+   {
+    "tool": "SharePoint",
+    "what": "It looks up which program the ID belongs to and copies the files into that system’s case folder. If the folder does not exist yet, it creates one from the program’s template. Then it marks the email read and clears it from the inbox."
+   },
+   {
+    "tool": "SharePoint trigger",
+    "what": "A second flow starts on When an item or a file is modified. When staff add or correct a System ID on the tracking list, it reruns the routing and files the email."
+   },
+   {
+    "tool": "Four companion flows",
+    "what": "One per program library. Each starts on When a file is created (properties only) and keeps the case folder index current as new cases open."
+   }
+  ],
+  "demoIntro": "This is a small working model with invented emails and IDs. Run the flow, then fix the one email it could not place.",
+  "demoTitle": "Shared inbox filing, demo copy with fictional emails",
+  "work": [
+   {
+    "b": "I designed for the way people already work.",
+    "t": "Forwarding an email is something everyone does, so the tool asks for nothing new. That is why four programs could adopt it at once."
+   },
+   {
+    "b": "I planned for the email that does not fit.",
+    "t": "Not every message carries an ID. Those are never lost. They wait in the tracking list, and one small edit by a person finishes the job."
+   },
+   {
+    "b": "I kept the record intact.",
+    "t": "The message is stored as the original .eml and attachments stay in the format they arrived in, so the case file holds the real record."
+   },
+   {
+    "b": "I manage it like a product.",
+    "t": "All six flows live in one Dataverse solution, exported to GitHub with the pac CLI, with a written description of what each flow does."
+   }
+  ]
+ },
+ "resume": {
+  "jobs": [
+   {
+    "title": "Interdisciplinary Scientist",
+    "meta": "Series: 0401 · Grade: GS-12 · U.S. EPA, Region 5, WECAB · Chicago, IL · 05/2021 to Present · 40 hrs./week",
+    "b": [
+     {
+      "t": "Serve as a technical advisor and Power Platform specialist supporting IT management, technology governance, strategic solution planning, requirements analysis, and modernization of branch business processes through enterprise Microsoft Power Platform, Dataverse, SharePoint, API, data visualization, automation, cybersecurity, and AI solutions.",
+      "sub": false
+     },
+     {
+      "t": "Designed, built, and deployed the PWS Enforcement Hub, a Dataverse model-driven app and 13-page Power BI report that brings SDWIS violations and enforcement actions, ICIS formal cases and inspections, state sanitary surveys, and Enforcement Targeting Tool (ETT) scores for about 800 Region 5 public water systems into one place; refreshes automatically from official sources, builds the quarterly priority-system workbooks, 21 state and Tribal copies, and letters in one click, and was deployed to Production and demonstrated to Region 5 management in December 2026.",
+      "sub": false
+     },
+     {
+      "t": "Built an automated case-file reader that records every 40 CFR citation in Region 5 notices of violation and orders with the quoted sentence and page number, then compares each cited violation against SDWIS (839 compared to date) and produces per-state data entry lists naming the exact SDWIS action code and date needed on each violation.",
+      "sub": true
+     },
+     {
+      "t": "Designed a 136-row citation map with a reviewer workflow (dropdown code choices with descriptions, word-for-word eCFR regulation text) so each citation-to-SDWIS-code decision is made once by an expert instead of by every case manager on every document.",
+      "sub": true
+     },
+     {
+      "t": "Replaced manual data entry and a 401,000-row facility lookup table with API-driven, on-demand record population from EPA's Envirofacts/DMAP REST API using the HTTP connector, JSON parsing, and OData filtering, refreshing each system in nightly batches.",
+      "sub": true
+     },
+     {
+      "t": "Designed a normalized relational data model enforcing data integrity with Lookup columns, many-to-many junction tables, and alternate keys applying uniqueness constraints across Facilities, Violations, Enforcement Actions, and Users entities.",
+      "sub": true
+     },
+     {
+      "t": "Engineered Power Automate flows for bulk Excel-driven facility imports, automated case manager N:N assignment via Relate Rows, and dynamic violation-to-enforcement linking based on SDWIS enforcement ID matching; loaded 1,000+ violations and enforcement actions into the national system.",
+      "sub": true
+     },
+     {
+      "t": "Designed and deployed Power BI dashboards giving staff, managers, and senior leadership real-time visibility into 10 KPIs including enforcement action counts, penalty amounts, inspection volumes, case timelines, and overdue actions across 4 programs, enabling data-driven decisions; replaced a manual quarterly reporting process that consumed 100 staff hours per cycle, recovering 400 hours annually.",
+      "sub": false
+     },
+     {
+      "t": "Designed, built, and deployed a branch-wide enforcement action tracking and reporting system on Power Apps, Power Automate, SharePoint, and Power BI that replaced two spreadsheet-based trackers; drove adoption by 80+ staff who entered 700+ enforcement actions across 4 WECAB sections, with automated email confirmations delivering program-specific next steps and due dates. Translated business and mission requirements into scalable technical requirements and an integrated IT solution aligned with organizational objectives.",
+      "sub": false
+     },
+     {
+      "t": "Engineered Power Automate cloud-based automation solutions that streamlined enforcement business processes and reduced manual effort at scale:",
+      "sub": false
+     },
+     {
+      "t": "Designed a two-flow solution that generates Lead and Copper Rule enforcement packages: a daily flow pulls cases marked ready from the master tracking workbook into a generator workbook, and an on-demand flow fills Word templates (Unilateral Administrative Order, cover letter, memo, administrative record index) from each case's data, saves them to the case library named by system, and stamps each document as generated so nothing is produced twice; generated 1,200+ enforcement documents across 300+ cases, eliminating up to 9,500 hours of manual drafting.",
+      "sub": true
+     },
+     {
+      "t": "Built a 6-flow solution that monitors the branch shared mailbox, extracts the drinking water system ID from each email, archives the message (.eml) and its attachments, logs it to a SharePoint tracking list, and routes it into the correct case file folder across PWS, UIC, Wetlands, and NPDES; companion flows keep the case-folder index current as new cases open and re-route an email once staff add a missing ID; processed 800+ emails since August 2025.",
+      "sub": true
+     },
+     {
+      "t": "Built a UIC Enforcement Hub model-driven app on its own Dataverse tables, with daily upsert flows from ECHO ICIS-FE&C, Michigan EGLE well data, and branch flow boards, mapping each facility and its wells and structuring cited violations for EPA Form 7520 reporting.",
+      "sub": false
+     },
+     {
+      "t": "Served as Region 5 Power Platform Pipeline Deployer and technical lead, governing end-to-end Application Lifecycle Management including managed solution packaging, connection references, environment variable configuration, and controlled promotion from Development through Test to Production with enforced separation of duties, change control, and Section 508 accessibility compliance. Provided IT governance and policy implementation support by applying agency standards, security requirements, lifecycle controls, and standardized deployment practices across enterprise application environments.",
+      "sub": false
+     },
+     {
+      "t": "Manage Power Platform solutions as code: export, unpack, and deploy with the Power Platform CLI (pac) and PowerShell, keep every solution under GitHub version control with a rollback point before each change, and generate deployment settings at run time so connection IDs and credentials are never stored in source.",
+      "sub": false
+     },
+     {
+      "t": "Delivered Power Platform solutions through Agile sprint-style development cycles and hands-on project management, facilitating structured stakeholder engagement sessions, iterative refinement, and staged environment releases; drove adoption through 5 live training sessions and 5 recorded walkthroughs, resolving 23 user-submitted issues within branch SLA and reducing new-staff time-to-productivity by 3 weeks. Planned and coordinated IT initiatives from requirements definition through implementation, monitored solution effectiveness against functional requirements, and integrated stakeholder feedback into project priorities and release decisions.",
+      "sub": false
+     },
+     {
+      "t": "Integrated GovChat, an EPA-authorized large language model, into Microsoft Power Automate via secured API key authentication, deploying a production AI-enabled intake and decision support workflow; developed a Responsible AI Operations Playbook defining governance structures, risk management practices, human-in-the-loop controls, and escalation criteria. Evaluated and applied emerging technology while establishing governance guidance to align AI use with organizational risk, security, operational, and compliance objectives.",
+      "sub": false
+     },
+     {
+      "t": "Applied cybersecurity-by-design principles to mitigate data and system risk across AI and cloud workflows including API key management, environment variable controls, security role assignments, and least-privilege access; configured role-based access controls, audit logging, and validation rules across 3 Power Apps enforcement applications supporting OMB A-123 compliance and FOIA-ready records retrieval for 20+ case files. Interpreted and implemented IT security, access-control, records, and compliance requirements as part of application planning, design, deployment, and ongoing governance.",
+      "sub": false
+     },
+     {
+      "t": "Safeguarded confidential business information (CBI) during public water system compliance inspections: received and documented facility CBI claims, marked and secured claimed records, kept CBI out of inspection reports and shared files, and trained colleagues on proper CBI handling under 40 CFR Part 2.",
+      "sub": false
+     }
+    ]
+   },
+   {
+    "title": "Information Technology Specialist (Detail)",
+    "meta": "Series: 2210 · Grade: GS-12 · U.S. EPA, Region 5, PAS · Chicago, IL · 05/2023 to 12/2023 · 40 hrs./week",
+    "b": [
+     {
+      "t": "Performed GS-12 IT Specialist duties supporting IT management, policy implementation, operational planning, systems compliance, technical analysis, and customer-focused IT service delivery in a production federal environment.",
+      "sub": false
+     },
+     {
+      "t": "Provided customer-facing technical support, assessing user needs, communicating technical issues and solutions in clear non-technical language, and ensuring timely incident resolution aligned with agency service level standards. Advised users on IT solutions and translated operational needs into actionable technical support requirements.",
+      "sub": false
+     },
+     {
+      "t": "Developed and maintained standard operating procedures for IT support activities, documentation standards, and system usage, supporting consistency, auditability, and knowledge transfer across the organization. Supported implementation and interpretation of IT policies, standards, procedures, and internal controls governing technology operations.",
+      "sub": false
+     },
+     {
+      "t": "Performed full IT Specialist duties in a production federal environment, providing direct technical support to agency staff; implemented and configured system hardware and software solutions in compliance with agency information security standards and operational continuity protocols. Assessed technology needs and supported implementation planning to ensure solutions aligned with agency architecture, security, continuity, and operational requirements.",
+      "sub": false
+     },
+     {
+      "t": "Diagnosed and resolved hardware, software, network, and application issues using established troubleshooting and incident response methodologies; maintained detailed tracking and resolution records supporting continuous operational improvement.",
+      "sub": false
+     },
+     {
+      "t": "Applied information security and information assurance practices in daily operations, including safeguarding sensitive information and adhering to access control, data handling, and system integrity requirements.",
+      "sub": false
+     }
+    ]
+   },
+   {
+    "title": "ORISE Research Participant",
+    "meta": "Series: 0343 · Grade: GS-09 · U.S. EPA, HQ Office of Water · Washington, DC · 12/2019 to 05/2021 · 40 hrs./week",
+    "b": [
+     {
+      "t": "Governed program documentation and data repositories using OneDrive, SharePoint, and Microsoft Teams, supporting information lifecycle management, version control, and secure access across the Sustainable Communities and Infrastructure Branch. Supported knowledge management and standardized information-management practices for headquarters program operations.",
+      "sub": false
+     },
+     {
+      "t": "Conducted statistical, data analytics, and geospatial analyses using R, ArcGIS, EJSCREEN, and EnviroAtlas; served as primary analyst on EPA's 2021 Report to Congress, reconciling 976,000+ system records from 4 state agencies and computing national prevalence statistics.",
+      "sub": false
+     },
+     {
+      "t": "Compiled and validated state water-program submissions across 4 EPA regions, supporting 3 HQ rollup reports and informing 2 national policy products.",
+      "sub": false
+     }
+    ]
+   },
+   {
+    "title": "AmeriCorps VISTA Intern",
+    "meta": "Dutchtown South Community Center · St. Louis, MO · 06/2019 to 10/2019 · 40 hrs./week",
+    "b": [
+     {
+      "t": "Built ArcGIS shapefiles, geocoded business and residential addresses, and designed optimized collection routes for a recycling program serving 32 businesses; compiled and integrated multi-source datasets from disparate formats into GIS-compatible structures.",
+      "sub": false
+     }
+    ]
+   },
+   {
+    "title": "Office Manager",
+    "meta": "Family Life Consultants · Collinsville, IL · 06/2017 to 05/2019 · 40 hrs./week",
+    "b": [
+     {
+      "t": "Managed billing, payroll, and financial systems using QuickBooks, HRIS, and Medical Billing Systems; applied medical billing security and encrypted data management practices to ensure HIPAA compliance and safeguard sensitive information.",
+      "sub": false
+     },
+     {
+      "t": "Developed, documented, and implemented standardized office procedures and workflows for client information collection, billing accuracy, and records maintenance; designed tracking systems for therapist workloads and client activity.",
+      "sub": false
+     }
+    ]
+   }
+  ],
+  "edu": [
+   {
+    "b": "Southern Illinois University Edwardsville",
+    "t": "Master of Science in Environmental Science: Technology and Assessment, 2019"
+   },
+   {
+    "b": "Northern Illinois University",
+    "t": "Bachelor of Science in Environmental Studies: Energy and Technology, 2017"
+   }
+  ],
+  "skills": [
+   {
+    "b": "Certification:",
+    "t": "PL-400 | Microsoft Power Platform Developer"
+   },
+   {
+    "b": "Development:",
+    "t": "Power Apps (Canvas UI design and Model-Driven), Power Automate (Cloud Flows), Power BI, SharePoint, Dataverse, Power Fx, REST APIs, XML, Power Platform CLI (pac), PowerShell, GitHub"
+   },
+   {
+    "b": "IT operations:",
+    "t": "ALM, managed solution deployment, environment configuration, Section 508 compliance; Security: RBAC, API key management, audit logging, least-privilege access, OMB A-123; Federal systems: ICIS, SDWIS, ECHO, FRS, FE&C"
+   },
+   {
+    "b": "IT Management / Policy & Planning:",
+    "t": "IT governance, strategic solution planning, requirements analysis, performance metrics, technology assessment, lifecycle management, change control, standards implementation, cybersecurity governance, knowledge management, and Agile IT project coordination with Microsoft Planner."
+   }
+  ]
+ }
+}

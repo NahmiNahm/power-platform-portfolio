@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drinking Water Enforcement Hub · Naomi Huff</title>
+<meta name="description" content="Case study: a model-driven Power App on Dataverse, a 13-page Power BI report and 11 Power Automate flows for drinking water enforcement.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B4A8A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23fff'%3ENH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-theme="hub">
+<a class="skip" href="#main">Skip to the page content</a>
+<header class="site-head">
+<div class="in">
+<a class="brand" href="index.html">Naomi Huff <span>· Power Platform portfolio</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Home</a>
+<a href="enforcement-hub.html" aria-current="page">Enforcement Hub</a>
+<a href="hub-report.html">Hub report</a>
+<a href="hub-app.html">Hub app</a>
+<a href="lead-and-copper.html">Lead and Copper generator</a>
+<a href="shared-inbox.html">Shared inbox filing</a>
+<a href="resume.html">Resume</a>
+</nav>
+</div>
+</header>
+<main class="wrap" id="main">
+
+<section class="lead-block" style="gap: 14px">
+<div class="kicker">Case study</div>
+<h1>Drinking Water Enforcement Hub</h1>
+<p class="lead">I designed and built this with a model-driven Power App on Dataverse, a 13-page Power BI report, and 11 Power Automate cloud flows. Together they bring violations, enforcement actions, inspections, state surveys and priority scores for about 800 public water systems into one place.</p>
+<p class="note">My role: I’m a working case manager on the team, and I also served as product owner, business analyst and sole developer. I worked closely with fellow case managers, the data team, expert reviewers and management. Next up are custom pages for the review screens, which draw on my canvas app experience.</p>
+<div class="btn-row"><a class="btn" href="hub-report.html">Open the working report</a><a class="btn" href="hub-app.html">Open the working app</a></div>
+</section>
+
+<section class="grid g300">
+<div class="card pad" style="gap: 10px">
+<h2 class="sub">Before</h2>
+<ul>
+<li>A water system’s history was spread across three national databases, each with its own sign-in.</li>
+<li>We built the quarterly priority-system package by hand in Excel. It took about a week.</li>
+<li>To record a federal action, the data team opened each notice or order, read the citations, and matched them by hand to violations in the national database. Each one took about 20 minutes, so entry happened only once a quarter.</li>
+<li>When managers needed counts, staff needed a day or two to gather the data, check it and build a report.</li>
+</ul>
+</div>
+<div class="card pad" style="gap: 10px">
+<h2 class="sub">After</h2>
+<ul>
+<li>Power Automate flows refresh each system’s record from official sources on a schedule, so every system has one current page in the app.</li>
+<li>The quarterly package, with 21 state and Tribal copies and the letters, now builds in one click.</li>
+<li>A Power Automate flow reads each notice and order, and the citations are compared with the national database. The data team gets an exact entry list in Power BI.</li>
+<li>Managers open one Power BI page for current status, and a How To page explains every number.</li>
+</ul>
+</div>
+</section>
+
+<section class="stack">
+<h2>Who it was for, and what each group got back</h2>
+<div class="grid g250">
+<div class="card"><div class="t">Case managers</div><div class="lbl">What they needed</div><div class="txt">A system’s whole history before a call or inspection, and a faster quarterly package.</div><div class="lbl">What they got back</div><div class="txt">One page per system in the model-driven app, and a background report in Power BI before every inspection. The quarterly package now takes one click instead of about a week.</div></div>
+<div class="card"><div class="t">Data team</div><div class="lbl">What they needed</div><div class="txt">To know exactly which federal actions and violations were missing from the national database.</div><div class="lbl">What they got back</div><div class="txt">A Power BI page that lists, state by state, the action code and date to enter for each violation. I estimate it replaces about 280 hours of reading and matching (839 cited violations at about 20 minutes each).</div></div>
+<div class="card"><div class="t">Section supervisors and branch managers</div><div class="lbl">What they needed</div><div class="txt">Current counts without asking staff to pull them.</div><div class="lbl">What they got back</div><div class="txt">Answers on demand. The Power BI report refreshes twice a day and shows the same counts on one screen, with a planning list sorted by score and years since inspection. The one to two day wait is gone.</div></div>
+<div class="card"><div class="t">Senior leadership</div><div class="lbl">What they needed</div><div class="txt">Evidence of results and of data quality across states.</div><div class="lbl">What they got back</div><div class="txt">A clear view in Power BI of where systems with a federal case stand today, and of database gaps by state. After my demo, management called it a game changer for the branch, approved a staff pilot, and plans to share it with the other regions.</div></div>
+</div>
+</section>
+
+<section class="stack">
+<h2>How the work happened</h2>
+<div class="stack tight">
+<div class="row"><div class="k">Discovery</div><div class="v">I carry an enforcement caseload alongside this work, so I knew the manual process first-hand: I built the quarterly package, pulled the histories and waited on the same data my colleagues did. I mapped every source file and manual step from doing the job, then checked it against how the other case managers and the data team work.</div></div>
+<div class="row"><div class="k">Requirements</div><div class="v">I wrote a data model decision record: what each Dataverse table holds, where each field comes from, and which questions the report has to answer for each audience.</div></div>
+<div class="row"><div class="k">Build in stages</div><div class="v">I shipped in stages: the Dataverse tables and facility data first, then the Power BI report, then the Power Automate flow that reads enforcement documents, then the comparison. Each stage was useful on its own.</div></div>
+<div class="row"><div class="k">Expert review</div><div class="v">Subject experts reviewed my map from regulation citations to database codes in working meetings. Their feedback led me to redesign the review screen so a code is decided once, not on every document.</div></div>
+<div class="row"><div class="k">Release</div><div class="v">I packaged the work as a managed Dataverse solution, kept it under version control in GitHub, and promoted it from Development to Test to Production through the deployment pipeline, coordinating access with the platform administrators.</div></div>
+<div class="row"><div class="k">Management demo</div><div class="v">I presented a live demo to management: about 35 minutes of story and demonstration, followed by two specific asks for decisions and support. Management called it a game changer for the branch.</div></div>
+<div class="row"><div class="k">Rollout plan</div><div class="v">I met with the senior subject expert the same day to plan adoption. We agreed to lead with what staff can do, not how it was built, and to turn the full SOP into five one-page guides, one per task: getting set up, preparing for an inspection, following up after an action, entering data, and answering a status question.</div></div>
+<div class="row"><div class="k">Pilot</div><div class="v">We are now in pilot with two staff chosen by the supervisor, one senior and one newer to the data side, so the feedback covers both. They have the guides and two weeks to explore on their own. Then we will gather their feedback and bring a record of real use and time saved to senior management. The next step is sharing it with the other regions.</div></div>
+<div class="row"><div class="k">Open decisions</div><div class="v">I brought management one question the tool could not answer alone: who records a return to compliance, the agency or the state. That part of the build is on hold until the lanes of responsibility are set with the states.</div></div>
+</div>
+</section>
+
+<section class="try">
+<h2>Try it: the full 13-page report</h2>
+<p>Every page of the Power BI report is rebuilt here with invented data: the summary, results, system profiles, violations and enforcement, inspections and surveys, survey follow-up, inspection targeting, two one-system background reports, the violation comparison, the watch list, the data entry list, and the how-to page. The filter pane works across all of them, as it does in the real report.</p>
+<a class="btn" href="hub-report.html">Open the working report</a>
+</section>
+
+<section class="try">
+<h2>Try it: the model-driven app</h2>
+<p>The Power App is rebuilt here too, from the solution files: the same menu, lists, forms, tabs and field help, running on the same invented water systems as the report. Open a water system to see its violations, enforcement actions, inspections and case files on one page. Then open Case file review and decide a reading the way a case manager does.</p>
+<a class="btn" href="hub-app.html">Open the working app</a>
+</section>
+
+<section class="stack tight">
+<h2>How I know the numbers are right</h2>
+<ul class="checks">
+<li>Records are matched on IDs, never on names.</li>
+<li>Priority-system totals matched the signed quarterly letters before anyone else saw the report.</li>
+<li>A sample of 98 violations was checked against a second source. All 98 were there.</li>
+<li>Comparison rules were tested on made-up cases with known answers before they ran on real records.</li>
+<li>People stay in the loop: the hub compares and lists, and a named person approves anything sent to a state.</li>
+</ul>
+</section>
+
+<a class="btn ghost" href="index.html">Back to all case studies</a>
+</main>
+<footer class="site-foot">
+<div class="in">All demo data is fictional. Naomi Huff · Chicago, IL · <a href="mailto:naomithuff@gmail.com">naomithuff@gmail.com</a> · LinkedIn: <a href="https://www.linkedin.com/in/naomithuff" rel="noopener">www.linkedin.com/in/naomithuff</a></div>
+</footer>
+
+</body>
+</html>
